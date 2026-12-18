@@ -1,0 +1,870 @@
+/* =========================================================
+   KOMPETIQ - Landing page
+   Dipakai khusus untuk index.php (halaman awal)
+   ========================================================= */
+
+:root {
+    --lp-navy: #0d1b4c;
+    --lp-navy-2: #16296e;
+    --lp-indigo: #3b4cca;
+    --lp-accent: #ffb703;
+    --lp-accent-dark: #e9a200;
+    --lp-text: #1d2433;
+    --lp-muted: #667085;
+    --lp-bg: #f6f7fb;
+    --lp-white: #ffffff;
+    --lp-radius: 18px;
+    --lp-shadow: 0 12px 34px rgba(13, 27, 76, 0.12);
+}
+
+body.landing {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    color: var(--lp-text);
+    background: var(--lp-white);
+    scroll-behavior: smooth;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.landing *,
+.landing *::before,
+.landing *::after {
+    box-sizing: border-box;
+}
+
+.lp-container {
+    width: 100%;
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0 22px;
+}
+
+/* ---------------------------------------------------------
+   Tombol
+   --------------------------------------------------------- */
+.lp-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 22px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.lp-btn:hover {
+    transform: translateY(-2px);
+}
+
+.lp-btn-lg {
+    padding: 14px 30px;
+    font-size: 1rem;
+}
+
+.lp-btn-accent {
+    background: var(--lp-accent);
+    color: #2b2100;
+    box-shadow: 0 8px 20px rgba(255, 183, 3, 0.35);
+}
+
+.lp-btn-accent:hover {
+    background: var(--lp-accent-dark);
+    color: #2b2100;
+}
+
+.lp-btn-ghost {
+    background: transparent;
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.lp-btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+}
+
+/* ---------------------------------------------------------
+   Navbar
+   --------------------------------------------------------- */
+.lp-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    padding: 16px 0;
+    transition: background 0.3s ease, padding 0.3s ease, box-shadow 0.3s ease;
+}
+
+.lp-nav.scrolled {
+    background: rgba(13, 27, 76, 0.94);
+    backdrop-filter: blur(10px);
+    padding: 10px 0;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+}
+
+.lp-nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.lp-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #fff;
+}
+
+.lp-brand:hover {
+    color: #fff;
+}
+
+.lp-brand-mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, var(--lp-accent), #ff8c00);
+    color: #2b2100;
+    font-weight: 800;
+    font-size: 1.2rem;
+    display: grid;
+    place-items: center;
+    transform: rotate(-6deg);
+}
+
+.lp-brand-text {
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    font-size: 1.15rem;
+}
+
+.lp-menu {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.lp-link {
+    color: rgba(255, 255, 255, 0.82);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.93rem;
+    padding: 8px 14px;
+    border-radius: 999px;
+    transition: color 0.2s ease, background 0.2s ease;
+}
+
+.lp-link:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.lp-btn-nav {
+    margin-left: 10px;
+    padding: 9px 24px;
+}
+
+/* tombol hamburger, hanya muncul di layar kecil */
+.lp-toggle {
+    display: none;
+    width: 42px;
+    height: 42px;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.lp-toggle span {
+    display: block;
+    width: 24px;
+    height: 2.5px;
+    background: #fff;
+    border-radius: 2px;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.lp-toggle.open span:nth-child(1) {
+    transform: translateY(7.5px) rotate(45deg);
+}
+
+.lp-toggle.open span:nth-child(2) {
+    opacity: 0;
+}
+
+.lp-toggle.open span:nth-child(3) {
+    transform: translateY(-7.5px) rotate(-45deg);
+}
+
+/* ---------------------------------------------------------
+   Hero
+   --------------------------------------------------------- */
+.lp-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 150px 0 110px;
+    color: #fff;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(59, 76, 202, 0.55), transparent 45%),
+        linear-gradient(145deg, var(--lp-navy) 0%, var(--lp-navy-2) 60%, #2a3cae 100%);
+}
+
+.lp-hero-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(70px);
+    opacity: 0.45;
+    pointer-events: none;
+}
+
+.lp-glow-1 {
+    width: 340px;
+    height: 340px;
+    background: var(--lp-accent);
+    top: -120px;
+    right: -80px;
+    opacity: 0.25;
+}
+
+.lp-glow-2 {
+    width: 300px;
+    height: 300px;
+    background: #6b7bff;
+    bottom: -140px;
+    left: -60px;
+}
+
+.lp-hero-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.lp-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 16px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    font-size: 0.82rem;
+    font-weight: 600;
+    margin-bottom: 22px;
+}
+
+.lp-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7);
+    animation: lp-pulse 1.8s infinite;
+}
+
+@keyframes lp-pulse {
+    70% {
+        box-shadow: 0 0 0 9px rgba(74, 222, 128, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(74, 222, 128, 0);
+    }
+}
+
+.lp-hero h1 {
+    font-size: clamp(2.3rem, 5vw, 3.7rem);
+    line-height: 1.12;
+    font-weight: 800;
+    margin: 0 0 20px;
+    color: #fff;
+}
+
+.lp-grad {
+    background: linear-gradient(90deg, var(--lp-accent), #ff9d5c);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.lp-lead {
+    font-size: 1.08rem;
+    line-height: 1.75;
+    color: rgba(255, 255, 255, 0.8);
+    max-width: 520px;
+    margin-bottom: 32px;
+}
+
+.lp-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 46px;
+}
+
+.lp-stats {
+    display: flex;
+    gap: 38px;
+    flex-wrap: wrap;
+}
+
+.lp-stat strong {
+    display: block;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--lp-accent);
+    line-height: 1;
+}
+
+.lp-stat span {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* tumpukan pamflet di sisi kanan hero */
+.lp-hero-visual {
+    position: relative;
+    height: 460px;
+}
+
+.lp-poster {
+    position: absolute;
+    width: 230px;
+    height: 320px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 5px solid #fff;
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.4);
+    background: #fff;
+    transition: transform 0.35s ease;
+}
+
+.lp-poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.lp-poster-a {
+    left: 0;
+    top: 60px;
+    transform: rotate(-9deg);
+    z-index: 1;
+}
+
+.lp-poster-b {
+    left: 120px;
+    top: 0;
+    transform: rotate(4deg);
+    z-index: 3;
+}
+
+.lp-poster-c {
+    left: 230px;
+    top: 100px;
+    transform: rotate(12deg);
+    z-index: 2;
+}
+
+.lp-hero-visual:hover .lp-poster-a {
+    transform: rotate(-13deg) translateX(-10px);
+}
+
+.lp-hero-visual:hover .lp-poster-c {
+    transform: rotate(16deg) translateX(10px);
+}
+
+.lp-badge {
+    position: absolute;
+    z-index: 5;
+    background: #fff;
+    color: var(--lp-navy);
+    font-weight: 700;
+    font-size: 0.82rem;
+    padding: 9px 16px;
+    border-radius: 999px;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+    animation: lp-float 4s ease-in-out infinite;
+}
+
+.lp-badge-1 {
+    left: -10px;
+    bottom: 30px;
+}
+
+.lp-badge-2 {
+    right: 0;
+    top: 20px;
+    animation-delay: 1.4s;
+}
+
+@keyframes lp-float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-9px);
+    }
+}
+
+/* ---------------------------------------------------------
+   Section umum
+   --------------------------------------------------------- */
+.lp-section {
+    padding: 96px 0;
+}
+
+.lp-section-alt {
+    background: var(--lp-bg);
+}
+
+.lp-head {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 52px;
+}
+
+.lp-eyebrow {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--lp-indigo);
+    background: rgba(59, 76, 202, 0.09);
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+}
+
+.lp-head h2 {
+    font-size: clamp(1.7rem, 3.4vw, 2.3rem);
+    font-weight: 800;
+    margin-bottom: 12px;
+    color: var(--lp-navy);
+}
+
+.lp-head p {
+    color: var(--lp-muted);
+    margin: 0;
+}
+
+/* ---------------------------------------------------------
+   Kartu lomba
+   --------------------------------------------------------- */
+.lp-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 26px;
+}
+
+.lp-card {
+    background: #fff;
+    border-radius: var(--lp-radius);
+    overflow: hidden;
+    border: 1px solid #e8eaf2;
+    box-shadow: 0 4px 14px rgba(13, 27, 76, 0.05);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.lp-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--lp-shadow);
+}
+
+.lp-card-img {
+    height: 230px;
+    background: #eef0f7;
+    overflow: hidden;
+}
+
+.lp-card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.lp-card:hover .lp-card-img img {
+    transform: scale(1.06);
+}
+
+.lp-card-noimg {
+    height: 100%;
+    display: grid;
+    place-items: center;
+    font-size: 3rem;
+}
+
+.lp-card-body {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.lp-card-date {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--lp-indigo);
+    margin-bottom: 8px;
+}
+
+.lp-card-body h3 {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--lp-navy);
+    margin-bottom: 8px;
+}
+
+.lp-card-body p {
+    color: var(--lp-muted);
+    font-size: 0.92rem;
+    line-height: 1.65;
+    flex: 1;
+}
+
+.lp-more {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--lp-indigo);
+    text-decoration: none;
+    margin-top: 6px;
+}
+
+.lp-more:hover {
+    color: var(--lp-navy);
+}
+
+.lp-empty {
+    text-align: center;
+    padding: 50px 20px;
+    background: var(--lp-bg);
+    border-radius: var(--lp-radius);
+    color: var(--lp-muted);
+}
+
+.lp-empty div {
+    font-size: 2.6rem;
+    margin-bottom: 8px;
+}
+
+/* ---------------------------------------------------------
+   Cara kerja
+   --------------------------------------------------------- */
+.lp-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 26px;
+}
+
+.lp-step {
+    background: #fff;
+    border-radius: var(--lp-radius);
+    padding: 34px 28px;
+    text-align: center;
+    box-shadow: 0 4px 14px rgba(13, 27, 76, 0.06);
+}
+
+.lp-step-no {
+    width: 54px;
+    height: 54px;
+    margin: 0 auto 18px;
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 1.4rem;
+    color: #fff;
+    background: linear-gradient(135deg, var(--lp-indigo), var(--lp-navy-2));
+    transform: rotate(-5deg);
+}
+
+.lp-step h3 {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--lp-navy);
+    margin-bottom: 8px;
+}
+
+.lp-step p {
+    color: var(--lp-muted);
+    font-size: 0.93rem;
+    line-height: 1.65;
+    margin: 0;
+}
+
+/* ---------------------------------------------------------
+   Hak akses
+   --------------------------------------------------------- */
+.lp-roles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 26px;
+}
+
+.lp-role {
+    border: 1px solid #e8eaf2;
+    border-radius: var(--lp-radius);
+    padding: 32px 28px;
+    background: #fff;
+    transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.lp-role:hover {
+    border-color: var(--lp-indigo);
+    transform: translateY(-5px);
+    box-shadow: var(--lp-shadow);
+}
+
+.lp-role-ico {
+    width: 60px;
+    height: 60px;
+    border-radius: 18px;
+    display: grid;
+    place-items: center;
+    font-size: 1.8rem;
+    margin-bottom: 18px;
+}
+
+.lp-ico-admin {
+    background: #e7ebff;
+}
+
+.lp-ico-guru {
+    background: #fff3d1;
+}
+
+.lp-ico-siswa {
+    background: #dcf7e6;
+}
+
+.lp-role h3 {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--lp-navy);
+    margin-bottom: 12px;
+}
+
+.lp-role ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.lp-role li {
+    position: relative;
+    padding-left: 24px;
+    margin-bottom: 9px;
+    color: var(--lp-muted);
+    font-size: 0.93rem;
+}
+
+.lp-role li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--lp-indigo);
+    font-weight: 800;
+}
+
+/* ---------------------------------------------------------
+   CTA penutup + footer
+   --------------------------------------------------------- */
+.lp-cta {
+    padding: 0 0 90px;
+}
+
+.lp-cta-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 46px 48px;
+    border-radius: 26px;
+    background: linear-gradient(120deg, var(--lp-navy), var(--lp-indigo));
+    color: #fff;
+}
+
+.lp-cta h2 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-bottom: 6px;
+    color: #fff;
+}
+
+.lp-cta p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.lp-footer {
+    background: var(--lp-navy);
+    color: rgba(255, 255, 255, 0.7);
+    padding: 26px 0;
+}
+
+.lp-footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.lp-brand-sm .lp-brand-mark {
+    width: 30px;
+    height: 30px;
+    font-size: 1rem;
+    border-radius: 9px;
+}
+
+.lp-brand-sm .lp-brand-text {
+    font-size: 1rem;
+}
+
+/* ---------------------------------------------------------
+   Responsif
+   --------------------------------------------------------- */
+@media (max-width: 991px) {
+    .lp-hero-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .lp-hero {
+        padding: 130px 0 80px;
+    }
+
+    .lp-hero-visual {
+        height: 400px;
+        max-width: 480px;
+        margin: 0 auto;
+        width: 100%;
+    }
+
+    .lp-poster {
+        width: 190px;
+        height: 270px;
+    }
+
+    .lp-poster-b {
+        left: 90px;
+    }
+
+    .lp-poster-c {
+        left: 190px;
+    }
+
+    .lp-cards,
+    .lp-steps,
+    .lp-roles {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 767px) {
+    .lp-toggle {
+        display: flex;
+    }
+
+    /* menu turun jadi panel di bawah navbar */
+    .lp-menu {
+        position: absolute;
+        top: 100%;
+        left: 14px;
+        right: 14px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        padding: 14px;
+        background: var(--lp-navy);
+        border-radius: 16px;
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-8px);
+        transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+    }
+
+    .lp-menu.open {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .lp-link {
+        padding: 12px 14px;
+    }
+
+    .lp-btn-nav {
+        margin: 8px 0 0;
+    }
+
+    .lp-nav {
+        background: rgba(13, 27, 76, 0.94);
+        padding: 10px 0;
+    }
+
+    .lp-section {
+        padding: 70px 0;
+    }
+
+    .lp-cards,
+    .lp-steps,
+    .lp-roles {
+        grid-template-columns: 1fr;
+    }
+
+    .lp-cta-inner {
+        flex-direction: column;
+        text-align: center;
+        padding: 36px 24px;
+    }
+
+    .lp-footer-inner {
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .lp-hero-visual {
+        height: 340px;
+    }
+
+    .lp-poster {
+        width: 150px;
+        height: 215px;
+    }
+
+    .lp-poster-b {
+        left: 70px;
+    }
+
+    .lp-poster-c {
+        left: 150px;
+        top: 85px;
+    }
+
+    .lp-stats {
+        gap: 24px;
+    }
+}
